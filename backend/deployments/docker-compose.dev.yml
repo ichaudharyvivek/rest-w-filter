@@ -1,0 +1,47 @@
+name: rest-w-filter
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${APP_DATABASE_USER:-postgres}
+      POSTGRES_PASSWORD: ${APP_DATABASE_PASSWORD:-postgres}
+      POSTGRES_DB: ${APP_DATABASE_DB_NAME:-rest_w_filter}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - app-network
+
+  app:
+    build:
+      context: ../.
+      dockerfile: ./deployments/Dockerfile
+      target: development
+    ports:
+      - "8080:8080"
+    env_file:
+      - ../.env
+    environment:
+      APP_DATABASE_HOST: postgres # override .env's localhost with the service name
+    volumes:
+      - ..:/app
+      - /app/bin
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - app-network
+
+volumes:
+  pgdata:
+
+networks:
+  app-network:
+    driver: bridge

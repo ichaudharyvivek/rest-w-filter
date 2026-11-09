@@ -1,0 +1,89 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors and IDEs
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo
+
+# Environment files (keep the examples)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Generated knowledge graph output
+graphify-out/
+
+# Temporary files
+tmp/
+*.tmp
+
+# -------------------------------------------------------------------
+# Backend
+# -------------------------------------------------------------------
+backend/bin/
+backend/dist/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+backend/coverage.*
+backend/cover.*
+*.prof
+*.pprof
+
+# Go workspace files
+go.work
+go.work.sum
+
+# Air live-reload
+backend/tmp/
+
+# -------------------------------------------------------------------
+# Frontend
+# -------------------------------------------------------------------
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/build/
+frontend/coverage/
+frontend/.vite/
+frontend/.cache/
+frontend/*.local
+frontend/*.tsbuildinfo
+frontend/.eslintcache
+frontend/.stylelintcache
+frontend/.parcel-cache/
+frontend/.turbo/
+
+# Package manager debug logs (lockfiles are committed)
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+frontend/.pnpm-store/
+frontend/.yarn/*
+!frontend/.yarn/patches
+!frontend/.yarn/plugins
+!frontend/.yarn/releases
+!frontend/.yarn/versions
+frontend/.pnp.*
+
+# Test and e2e output
+frontend/playwright-report/
+frontend/test-results/
